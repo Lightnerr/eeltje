@@ -1,0 +1,29 @@
+{
+  "id": "beat-it",
+  "titel": "Beat It",
+  "artiest": "Michael Jackson",
+  "bpm": 139,
+  "maatsoort": "4/4",
+  "onderverdeling": 4,
+  "maten": 2,
+  "noten": [
+    { "stap": 4, "snaar": "E", "fret": 3 },
+    { "stap": 6, "snaar": "A", "fret": 2 },
+    { "stap": 8, "snaar": "D", "fret": 5 },
+    { "stap": 10, "snaar": "D", "fret": 2 },
+    { "stap": 15, "snaar": "D", "fret": 4 },
+    { "stap": 19, "snaar": "D", "fret": 2 },
+    { "stap": 21, "snaar": "D", "fret": 0 },
+    { "stap": 26, "snaar": "D", "fret": 0 },
+    { "stap": 31, "snaar": "E", "fret": 0 }
+  ],
+  "uitleg": [
+    "De open lage E helemaal aan het eind is het begin van de riff: hij klinkt door tot de G op tel 2.",
+    "Dan omhoog over drie snaren: E-snaar 3, A-snaar 2, D-snaar 5, en via de 2e naar de 4e fret.",
+    "In de tweede maat: D-snaar 2, twee keer open, en weer de open E.",
+    "Speel kort en strak, en demp de snaren met je linkerhand zodat de noten niet over elkaar heen klinken.",
+    "Het origineel is een halve toon lager gestemd; zo klinkt het een halve toon hoger, met dezelfde vingerzetting."
+  ],
+  "bron": "ai-gegenereerd",
+  "geverifieerd": false
+}
