@@ -345,3 +345,4 @@ Stand van zaken voor de agent die verdergaat. Lees eerst `CLAUDE.md`, `docs/VISI
 ### Geparkeerd
 
 - **Schema op 360px:** een maat met twee akkoorden waarvan er één lang is ("G Fmaj7") loopt tegen de volgende maat aan.
+- **Beat It (hoofdriff)**: de eigenaar gaf een screenshot van een tab op Ultimate Guitar, door gebruikers ingestuurd, en vroeg om die riff (net als bij Animal I Have Become een uitzondering op "geen tabs van websites"). Alleen de hoofdriff, niet de intro-lead of de verse-riff. Het ritme is uit de spatiëring van de tab gelezen (zestienden). De open E aan het eind van maat 2 is de opmaat die naar maat 1 doorklinkt, dus maat 1 begint zonder nieuwe aanslag. Gewone stemming in plaats van een halve toon lager.
