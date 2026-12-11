@@ -24,12 +24,12 @@ tools/kijk/kijk.sh . 5177 /vandaag,/liedjes/wonderwall   # screenshots, zie "De 
 
 ```
 docs/              VISIE.md, STAPPENPLAN.md, OVERDRACHT.md, PARALLEL-BOUWEN.md
-src/lib/           pure logica: types, muziek (transponeren, capo, speelbaarheid), voortgang, route, storage, validatie, demo, akkoorden (raster, kopieertekst), diagram, gitaar (toonhoogtes, Karplus-Strong), metronoom, slagpatroon, liedjes (lijst, AI-label), meespelen (toestandsmachine), challenges (record, geschiedenis) en het verloop per challenge (oneMinuteChanges, spiderLadder, wisselreeks), routine (dagroutine), statistiek (streak, minuten), oefentimer, bestand (export/import), grafiek (schaal en ticks), pwa (wat de service worker cachet)
+src/lib/           pure logica: types, muziek (transponeren, capo, speelbaarheid), voortgang, route, storage, validatie, demo, akkoorden (raster, kopieertekst), diagram, gitaar (toonhoogtes, Karplus-Strong), metronoom, slagpatroon, liedjes (lijst, AI-label), meespelen (toestandsmachine), challenges (record, geschiedenis) en het verloop per challenge (oneMinuteChanges, spiderLadder, wisselreeks, willekeurigeWissels), routine (dagroutine), statistiek (streak, minuten), oefentimer, bestand (export/import), grafiek (schaal en ticks), pwa (wat de service worker cachet)
 src/sw.ts          de service worker (bouwt via tools/serviceworker.ts; logica in src/lib/pwa.ts)
 src/data/          inhoud als JSON: akkoorden.json, oefeningen.json, liedjes/<id>.json; index.ts laadt ze
 src/audio/         Web Audio: context.ts (gedeelde AudioContext), metronoom en Karplus-Strong-gitaar
 src/components/    herbruikbare UI met eigen css: Tabbalk, Schermvullend, AkkoordDiagram (SVG), StatusLabel, TempoKiezer, TelWeergave, SlagpatroonWeergave, SpeelbaarheidLabel, Ster, AkkoordKiezer, ChallengeUitslag, StartTempo, Grafiek (SVG), Kerngetallen, NieuweVersie
-src/hooks/         React-hooks (useRoute, useVoortgang, useWakeLock, useMetronoom, useMetronoomInstelling, useSpatiebalk, useKlok, useVerborgen, useChallengeResultaat, useRoutine, useOefentimer, useNu, useNieuweVersie)
+src/hooks/         React-hooks (useRoute, useVoortgang, useWakeLock, useMetronoom, useMetronoomInstelling, useSpatiebalk, useKlok, useVerborgen, useChallengeResultaat, useWisselreeksVerloop, useRoutine, useOefentimer, useNu, useNieuweVersie)
 src/pages/         één component per route (default export), met een eigen css-bestand ernaast
 tests/             Vitest, één bestand per module in src/lib
 public/            manifest.webmanifest en iconen/ (gemaakt met tools/kijk/iconen.mjs)
