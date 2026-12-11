@@ -44,6 +44,8 @@ export function demoVoortgang(nu = new Date()): Voortgang {
       ...reeks(nu, 'spider-ladder', 'spider', [[26, 50], [20, 55], [14, 60], [10, 60], [5, 65], [2, 70]]),
       ...reeks(nu, 'wisselreeks', 'G-C-D', [[18, 20], [12, 35], [6, 45], [3, 70]], 70),
       ...reeks(nu, 'wisselreeks', 'A-D-E', [[24, 30], [16, 60], [8, 90]], 80),
+      ...reeks(nu, 'willekeurige-wissels', 'A-D-E-Em@4', [[9, 25], [5, 50], [2, 120]], 70),
+      ...reeks(nu, 'willekeurige-wissels', 'A-D-E@2', [[4, 15], [1, 35]], 60),
     ],
     sessies: sessies(nu),
     favorieten: ['wonderwall', 'knockin-on-heavens-door'],

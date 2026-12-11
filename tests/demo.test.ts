@@ -3,6 +3,7 @@ import { liedjes, zoekAkkoord, zoekLiedje } from '../src/data'
 import { demoVoortgang } from '../src/lib/demo'
 import { capoSuggestie, ontbrekendeAkkoorden, speelbaarheidsLabel } from '../src/lib/muziek'
 import { bekendeAkkoorden, normaliseerVoortgang } from '../src/lib/voortgang'
+import { leesKeuzeSleutel } from '../src/lib/willekeurigeWissels'
 
 const nu = new Date('2026-11-24T12:00:00')
 const demo = demoVoortgang(nu)
@@ -35,7 +36,9 @@ describe('demoVoortgang', () => {
     expect(demo.gecontroleerd).toHaveLength(1)
     for (const id of [...demo.favorieten, ...demo.gecontroleerd]) expect(zoekLiedje(id), id).toBeDefined()
     for (const r of demo.challenges.filter((c) => c.type !== 'spider-ladder')) {
-      for (const naam of r.sleutel.split('-')) expect(zoekAkkoord(naam), r.sleutel).toBeDefined()
+      const namen = r.type === 'willekeurige-wissels' ? leesKeuzeSleutel(r.sleutel)?.akkoorden : r.sleutel.split('-')
+      expect(namen, r.sleutel).toBeDefined()
+      for (const naam of namen!) expect(zoekAkkoord(naam), r.sleutel).toBeDefined()
     }
   })
 
@@ -48,7 +51,7 @@ describe('demoVoortgang', () => {
     for (const s of demo.sessies) expect(new Date(s.start).getTime()).toBeLessThan(nu.getTime())
   })
 
-  it('een stijgende geschiedenis voor alle drie de challenges', () => {
+  it('een stijgende geschiedenis voor elke challenge', () => {
     const one = demo.challenges.filter((c) => c.type === 'one-minute-changes')
     const sleutels = new Set(one.map((c) => c.sleutel))
     expect(sleutels.size).toBeGreaterThanOrEqual(2)
@@ -56,7 +59,7 @@ describe('demoVoortgang', () => {
       const [a, b] = sleutel.split('-')
       expect(a.localeCompare(b), sleutel).toBeLessThan(0)
     }
-    for (const type of ['one-minute-changes', 'spider-ladder', 'wisselreeks'] as const) {
+    for (const type of ['one-minute-changes', 'spider-ladder', 'wisselreeks', 'willekeurige-wissels'] as const) {
       const perSleutel = new Map<string, number[]>()
       const lijst = demo.challenges.filter((c) => c.type === type).sort((x, y) => x.datum.localeCompare(y.datum))
       expect(lijst.length, type).toBeGreaterThanOrEqual(3)
@@ -65,7 +68,7 @@ describe('demoVoortgang', () => {
         expect(waarden[waarden.length - 1], `${type} ${sleutel}`).toBeGreaterThan(waarden[0])
       }
     }
-    expect(demo.challenges.filter((c) => c.type === 'wisselreeks').every((c) => c.bpm !== undefined)).toBe(true)
+    expect(demo.challenges.filter((c) => c.type === 'wisselreeks' || c.type === 'willekeurige-wissels').every((c) => c.bpm !== undefined)).toBe(true)
   })
 
   it('geeft met de inhoud alle drie de speelbaarheidslabels en een capo-suggestie', () => {

@@ -1,7 +1,7 @@
 import type { AkkoordStatus, ChallengeResultaat, ChallengeType, Sessie, Voortgang } from './types'
 
 export const STATUSSEN: readonly AkkoordStatus[] = ['nieuw', 'oefenen', 'kan ik']
-const CHALLENGES: readonly ChallengeType[] = ['one-minute-changes', 'spider-ladder', 'wisselreeks']
+const CHALLENGES: readonly ChallengeType[] = ['one-minute-changes', 'spider-ladder', 'wisselreeks', 'willekeurige-wissels']
 const GEEN_VOORTGANG = 'Dit is geen voortgang van Eeltje.'
 
 export function nieuweVoortgang(): Voortgang {
