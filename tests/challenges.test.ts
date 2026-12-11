@@ -213,7 +213,7 @@ describe('recordTekst', () => {
     expect(recordTekst(demo, 'one-minute-changes')).toBe('Record 31 wissels · A-D')
     expect(recordTekst(demo, 'spider-ladder')).toBe('Record 70 bpm')
     expect(recordTekst(demo, 'wisselreeks')).toBe('Record 1 min 30 s op 80 bpm · A-D-E')
-    expect(recordTekst(demo, 'willekeurige-wissels')).toBe('Record 2 min op 70 bpm · A-D-E-Em · 4 tellen')
+    expect(recordTekst(demo, 'willekeurige-wissels')).toBe('Record 2 min op 70 bpm · A-Am-C-D-E-Em-G · 4 tellen')
   })
 
   it('niets als er nog geen record is', () => {

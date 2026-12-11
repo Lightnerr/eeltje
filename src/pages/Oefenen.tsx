@@ -14,6 +14,7 @@ const CHALLENGES: { type: ChallengeType; titel: string }[] = [
   { type: 'one-minute-changes', titel: 'One minute changes' },
   { type: 'spider-ladder', titel: 'Spider-ladder' },
   { type: 'wisselreeks', titel: 'Wisselreeks' },
+  { type: 'willekeurige-wissels', titel: 'Willekeurige wissels' },
 ]
 
 interface Item {
