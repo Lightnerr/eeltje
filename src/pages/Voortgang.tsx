@@ -8,11 +8,12 @@ import { useNu } from '../hooks/useNu'
 import { useVoortgang } from '../hooks/useVoortgang'
 import { rasterVan } from '../lib/akkoorden'
 import { bestandsnaam, leesBestand, MAX_BESTAND_TEKENS, samenvatting, samenvattingTekst } from '../lib/bestand'
-import { geschiedenis, record, resultaatTekst } from '../lib/challenges'
+import { geschiedenis, record, resultaatTekst, sleutelTekst } from '../lib/challenges'
 import { naarHash, type Route } from '../lib/route'
 import { challengeSleutels, dagSleutel, minutenPerWeek, minutenVandaag, streak, streakZin, totaalMinuten } from '../lib/statistiek'
 import type { AkkoordStatus, ChallengeType, Voortgang } from '../lib/types'
 import { exporteerVoortgang } from '../lib/voortgang'
+import { leesKeuzeSleutel } from '../lib/willekeurigeWissels'
 import './Voortgang.css'
 
 const datumKort = new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'short' })
@@ -25,6 +26,7 @@ const CHALLENGES: { type: ChallengeType; titel: string; eenheid: string; kies?: 
   { type: 'one-minute-changes', titel: 'One minute changes', eenheid: 'wissels', kies: 'Akkoordpaar' },
   { type: 'spider-ladder', titel: 'Spider-ladder', eenheid: 'bpm' },
   { type: 'wisselreeks', titel: 'Wisselreeks', eenheid: 'seconden', kies: 'Reeks' },
+  { type: 'willekeurige-wissels', titel: 'Willekeurige wissels', eenheid: 'seconden', kies: 'Akkoorden' },
 ]
 
 function challengeRoute(type: ChallengeType, sleutel?: string): Route {
@@ -33,11 +35,13 @@ function challengeRoute(type: ChallengeType, sleutel?: string): Route {
     return { pagina: type, a, b }
   }
   if (type === 'wisselreeks' && sleutel) return { pagina: type, akkoorden: sleutel.split('-') }
+  if (type === 'willekeurige-wissels' && sleutel) return { pagina: type, ...leesKeuzeSleutel(sleutel) }
   return { pagina: type }
 }
 
 function grafiekTitel(type: ChallengeType, sleutel: string): string {
   if (type === 'spider-ladder') return 'Hoogste tempo per keer'
+  if (type === 'willekeurige-wissels') return sleutelTekst(type, sleutel)
   return type === 'one-minute-changes' ? `Paar ${sleutel}` : `Reeks ${sleutel}`
 }
 
@@ -63,7 +67,7 @@ function ChallengeKaart({ voortgang, type, titel, eenheid, kies }: { voortgang: 
           <select id={kiesId} value={sleutel} onChange={(e) => zetGekozen(e.target.value)}>
             {sleutels.map((s) => (
               <option key={s} value={s}>
-                {s}
+                {sleutelTekst(type, s)}
               </option>
             ))}
           </select>

@@ -1,3 +1,5 @@
+import { isTellen, type TellenPerAkkoord } from './willekeurigeWissels'
+
 export type Route =
   | { pagina: 'vandaag' }
   | { pagina: 'akkoorden' }
@@ -13,6 +15,7 @@ export type Route =
   | { pagina: 'one-minute-changes'; a?: string; b?: string }
   | { pagina: 'spider-ladder'; bpm?: number }
   | { pagina: 'wisselreeks'; akkoorden?: string[]; bpm?: number }
+  | { pagina: 'willekeurige-wissels'; akkoorden?: string[]; tellen?: TellenPerAkkoord; bpm?: number }
   | { pagina: 'voortgang' }
   | { pagina: 'niet-gevonden' }
 
@@ -29,6 +32,16 @@ function leesBpm(tekst: string | undefined): number | undefined {
   if (!tekst || !/^\d+$/.test(tekst)) return undefined
   const bpm = Number(tekst)
   return bpm > 0 ? bpm : undefined
+}
+
+function leesAkkoorden(tekst: string | undefined): string[] | undefined {
+  const akkoorden = tekst ? tekst.split(',').filter(Boolean).map(decodeURIComponent) : []
+  return akkoorden.length ? akkoorden : undefined
+}
+
+function leesTellen(tekst: string | undefined): TellenPerAkkoord | undefined {
+  const tellen = Number(tekst)
+  return isTellen(tellen) ? tellen : undefined
 }
 
 function leesQuery(query: string): Record<string, string> {
@@ -85,19 +98,20 @@ function leesRouteOnveilig(hash: string): Route {
       return metAlleenGezet({ pagina: tweede, a: waarde('a'), b: waarde('b') })
     case 'spider-ladder':
       return metAlleenGezet({ pagina: tweede, bpm: leesBpm(q.bpm) })
-    case 'wisselreeks': {
-      const akkoorden = q.akkoorden ? q.akkoorden.split(',').filter(Boolean).map(decodeURIComponent) : []
-      return metAlleenGezet({ pagina: tweede, akkoorden: akkoorden.length ? akkoorden : undefined, bpm: leesBpm(q.bpm) })
-    }
+    case 'wisselreeks':
+      return metAlleenGezet({ pagina: tweede, akkoorden: leesAkkoorden(q.akkoorden), bpm: leesBpm(q.bpm) })
+    case 'willekeurige-wissels':
+      return metAlleenGezet({ pagina: tweede, akkoorden: leesAkkoorden(q.akkoorden), tellen: leesTellen(q.tellen), bpm: leesBpm(q.bpm) })
     default:
       return NIET_GEVONDEN
   }
 }
 
-function query(waarden: Record<string, string | number | undefined>): string {
+/** Een lijst akkoorden blijft leesbaar: elke naam apart gecodeerd, met gewone komma's ertussen. */
+function query(waarden: Record<string, string | number | readonly string[] | undefined>): string {
   const delen = Object.entries(waarden)
-    .filter(([, w]) => w !== undefined && w !== '')
-    .map(([k, w]) => `${k}=${typeof w === 'number' ? w : encodeURIComponent(w as string)}`)
+    .filter(([, w]) => w !== undefined && w !== '' && !(Array.isArray(w) && w.length === 0))
+    .map(([k, w]) => `${k}=${typeof w === 'number' ? w : Array.isArray(w) ? w.map(encodeURIComponent).join(',') : encodeURIComponent(w as string)}`)
   return delen.length ? '?' + delen.join('&') : ''
 }
 
@@ -122,12 +136,10 @@ export function naarHash(route: Route): string {
       return `#/oefenen/one-minute-changes${query({ a: route.a, b: route.b })}`
     case 'spider-ladder':
       return `#/oefenen/spider-ladder${query({ bpm: route.bpm })}`
-    case 'wisselreeks': {
-      const akkoorden = route.akkoorden?.length ? route.akkoorden.map(e).join(',') : undefined
-      const bpm = route.bpm === undefined ? '' : `bpm=${route.bpm}`
-      const delen = [akkoorden && `akkoorden=${akkoorden}`, bpm].filter(Boolean)
-      return `#/oefenen/wisselreeks${delen.length ? '?' + delen.join('&') : ''}`
-    }
+    case 'wisselreeks':
+      return `#/oefenen/wisselreeks${query({ akkoorden: route.akkoorden, bpm: route.bpm })}`
+    case 'willekeurige-wissels':
+      return `#/oefenen/willekeurige-wissels${query({ akkoorden: route.akkoorden, tellen: route.tellen, bpm: route.bpm })}`
     default:
       return `#/${route.pagina}`
   }
@@ -154,6 +166,7 @@ export function tabVan(route: Route): Tab | null {
     case 'one-minute-changes':
     case 'spider-ladder':
     case 'wisselreeks':
+    case 'willekeurige-wissels':
       return 'oefenen'
     case 'niet-gevonden':
       return null

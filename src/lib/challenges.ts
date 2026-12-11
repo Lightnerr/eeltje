@@ -67,6 +67,7 @@ export function resultaatTekst(r: Omit<ChallengeResultaat, 'datum'>): string {
     case 'spider-ladder':
       return `${r.waarde} bpm`
     case 'wisselreeks':
+    case 'willekeurige-wissels':
       return r.bpm === undefined ? duurTekst(r.waarde) : `${duurTekst(r.waarde)} op ${r.bpm} bpm`
   }
 }
@@ -91,9 +92,16 @@ export function geldigeReeks(akkoorden: readonly string[] | undefined, namen: re
   return [...akkoorden]
 }
 
+/** "A-D", "G-C-D", of bij willekeurige wissels "A-D-E · 4 tellen". */
+export function sleutelTekst(type: ChallengeType, sleutel: string): string {
+  if (type !== 'willekeurige-wissels') return sleutel
+  const [akkoorden, tellen] = sleutel.split('@')
+  return tellen ? `${akkoorden} · ${tellen} tellen` : sleutel
+}
+
 /** "Record 31 wissels · A-D": je beste ooit, met het paar of de reeks erbij. Zonder record `undefined`. */
 export function recordTekst(v: Voortgang, type: ChallengeType): string | undefined {
   const r = record(v, type)
   if (!r) return undefined
-  return type === 'spider-ladder' ? `Record ${resultaatTekst(r)}` : `Record ${resultaatTekst(r)} · ${r.sleutel}`
+  return type === 'spider-ladder' ? `Record ${resultaatTekst(r)}` : `Record ${resultaatTekst(r)} · ${sleutelTekst(type, r.sleutel)}`
 }

@@ -110,15 +110,17 @@ export interface Riff {
 
 export type AkkoordStatus = 'nieuw' | 'oefenen' | 'kan ik'
 
-export type ChallengeType = 'one-minute-changes' | 'spider-ladder' | 'wisselreeks'
+export type ChallengeType = 'one-minute-changes' | 'spider-ladder' | 'wisselreeks' | 'willekeurige-wissels'
 
 export interface ChallengeResultaat {
   type: ChallengeType
-  /** one-minute-changes: `paarSleutel(a, b)`, bv. `A-D`; spider-ladder: `spider`; wisselreeks: de akkoorden met `-`, bv. `G-C-D`. */
+  /** one-minute-changes: `paarSleutel(a, b)`, bv. `A-D`; spider-ladder: `spider`; wisselreeks: de akkoorden met `-`, bv. `G-C-D`;
+   * willekeurige-wissels: `keuzeSleutel`, bv. `C-D-G@4`.
+   */
   sleutel: string
   /** Wissels in 60 s / hoogste bpm die lukte / volgehouden seconden. */
   waarde: number
-  /** Wisselreeks: het tempo. */
+  /** Wisselreeks en willekeurige wissels: het tempo. */
   bpm?: number
   /** ISO-tijdstip. */
   datum: string

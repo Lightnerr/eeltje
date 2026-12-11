@@ -25,6 +25,12 @@ describe('leesRoute', () => {
     expect(leesRoute('#/oefenen/one-minute-changes')).toEqual({ pagina: 'one-minute-changes' })
     expect(leesRoute('#/oefenen/spider-ladder?bpm=60')).toEqual({ pagina: 'spider-ladder', bpm: 60 })
     expect(leesRoute('#/oefenen/wisselreeks?akkoorden=G,C,D&bpm=70')).toEqual({ pagina: 'wisselreeks', akkoorden: ['G', 'C', 'D'], bpm: 70 })
+    expect(leesRoute('#/oefenen/willekeurige-wissels?akkoorden=A,D,E&tellen=2&bpm=70')).toEqual({
+      pagina: 'willekeurige-wissels',
+      akkoorden: ['A', 'D', 'E'],
+      tellen: 2,
+      bpm: 70,
+    })
     expect(leesRoute('#/voortgang')).toEqual({ pagina: 'voortgang' })
   })
 
@@ -43,6 +49,7 @@ describe('leesRoute', () => {
     expect(leesRoute('#/oefenen/spider-ladder?bpm=-5')).toEqual({ pagina: 'spider-ladder' })
     expect(leesRoute('#/oefenen/spider-ladder?bpm=0')).toEqual({ pagina: 'spider-ladder' })
     expect(leesRoute('#/oefenen/wisselreeks?akkoorden=')).toEqual({ pagina: 'wisselreeks' })
+    expect(leesRoute('#/oefenen/willekeurige-wissels?tellen=3')).toEqual({ pagina: 'willekeurige-wissels' })
     expect(leesRoute('#/akkoorden/A?variant=')).toEqual({ pagina: 'akkoord', naam: 'A' })
     expect(leesRoute('#/akkoorden/%E0%A4%A')).toEqual({ pagina: 'niet-gevonden' })
   })
@@ -86,6 +93,8 @@ describe('naarHash', () => {
       { pagina: 'spider-ladder', bpm: 60 },
       { pagina: 'wisselreeks' },
       { pagina: 'wisselreeks', akkoorden: ['G', 'Cadd9', 'D/F#'], bpm: 70 },
+      { pagina: 'willekeurige-wissels' },
+      { pagina: 'willekeurige-wissels', akkoorden: ['G', 'D/F#'], tellen: 8, bpm: 90 },
       { pagina: 'voortgang' },
     ]
     for (const route of routes) expect(leesRoute(naarHash(route))).toEqual(route)
@@ -98,6 +107,7 @@ describe('tabVan', () => {
     expect(tabVan({ pagina: 'akkoord', naam: 'A' })).toBe('akkoorden')
     expect(tabVan({ pagina: 'meespelen', id: 'x' })).toBe('liedjes')
     expect(tabVan({ pagina: 'spider-ladder' })).toBe('oefenen')
+    expect(tabVan({ pagina: 'willekeurige-wissels' })).toBe('oefenen')
     expect(tabVan({ pagina: 'oefening', id: 'spider' })).toBe('oefenen')
     expect(tabVan({ pagina: 'riff', id: 'billie-jean' })).toBe('oefenen')
     expect(tabVan({ pagina: 'voortgang' })).toBe('voortgang')

@@ -1,4 +1,4 @@
-/* Gedeeld door de drie challenges (one minute changes, spider-ladder, wisselreeks). */
+/* Gedeeld door de challenges (one minute changes, spider-ladder, wisselreeks, willekeurige wissels). */
 
 .challenge {
   display: flex;
@@ -165,4 +165,62 @@
 .challenge-invullen-bewaar {
   min-height: 72px;
   font-size: var(--letter-groot);
+}
+
+.challenge-keuze-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.challenge-groep {
+  display: grid;
+  gap: var(--ruimte-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.challenge-groep legend {
+  margin-bottom: var(--ruimte-2);
+  padding: 0;
+  font-weight: 650;
+}
+
+.challenge-chipgroep {
+  display: grid;
+  gap: var(--ruimte-2);
+}
+
+.challenge-chipgroep summary {
+  padding: var(--ruimte-3) 0;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.challenge-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruimte-2);
+}
+
+.challenge-chips .knop {
+  min-width: 64px;
+  font-size: var(--letter-groot);
+}
+
+.challenge-chips .knop-rustig {
+  border: 1px solid var(--rand);
+}
+
+/* De laatste tel voor de wissel: het volgende akkoord springt eruit. De ruimte staat er altijd, zodat niets verspringt. */
+.challenge-volgende {
+  padding: var(--ruimte-2) var(--ruimte-4);
+  border-radius: var(--radius);
+}
+
+.challenge-volgende-nu,
+.challenge-volgende-nu .zacht {
+  background: var(--accent);
+  color: var(--op-accent);
 }

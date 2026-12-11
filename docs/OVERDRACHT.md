@@ -346,3 +346,18 @@ Stand van zaken voor de agent die verdergaat. Lees eerst `CLAUDE.md`, `docs/VISI
 
 - **Schema op 360px:** een maat met twee akkoorden waarvan er één lang is ("G Fmaj7") loopt tegen de volgende maat aan.
 - **Beat It (hoofdriff)**: de eigenaar gaf een screenshot van een tab op Ultimate Guitar, door gebruikers ingestuurd, en vroeg om die riff (net als bij Animal I Have Become een uitzondering op "geen tabs van websites"). Alleen de hoofdriff, niet de intro-lead of de verse-riff. Het ritme is uit de spatiëring van de tab gelezen (zestienden). De open E aan het eind van maat 2 is de opmaat die naar maat 1 doorklinkt, dus maat 1 begint zonder nieuwe aanslag. Gewone stemming in plaats van een halve toon lager.
+
+## Willekeurige wissels (na stap 7)
+
+- **Een eigen challenge** (`willekeurige-wissels`, `#/oefenen/willekeurige-wissels?akkoorden=A,D,E&tellen=4&bpm=60`), op verzoek van de eigenaar: je kiest je akkoorden (standaard alles op "oefenen" en "kan ik", nieuwe achter een uitklapper) en 2, 4 of 8 tellen per akkoord. De app kiest steeds het volgende, dat staat als "Straks" klaar en op de laatste tel als "Wissel!" in een gekleurd blok; op de 1 speel je het. Volhouden zoals de wisselreeks, met "Ik ben eruit".
+- **Zelfde verloop als de wisselreeks.** `wisselreeksVerloop` telt maten van 4 tellen; `willekeurigePositie` rekent daaruit het akkoord bij 2, 4 of 8 tellen. De motor van de pagina (metronoom, knop, spatiebalk, scherm uit) zit nu in `useWisselreeksVerloop`, voor beide.
+- **Rondes in plaats van los gooien** (`vulVolgordeAan`): elk akkoord één keer per ronde, geschud, en een ronde begint nooit met het akkoord waarmee de vorige eindigde. Zo krijgt elk akkoord evenveel beurten en komt er nooit twee keer hetzelfde na elkaar. De volgorde wordt tijdens het spelen aangevuld tot het huidige akkoord en het volgende (tijdens de render, oxlint verbiedt setState in een effect).
+- **Record per keuze en per aantal tellen**: `keuzeSleutel` = de akkoorden alfabetisch plus `@tellen` (`A-D-E@4`), want 2 tellen is een andere challenge dan 8. `@` komt in geen akkoordnaam voor, `/` wel (`D/F#`). `sleutelTekst` maakt er "A-D-E · 4 tellen" van, voor Oefenen en Voortgang.
+- **Geen nieuwe versie van de voortgang:** alleen een extra `ChallengeType`, de vorm blijft gelijk. Een oudere app die een nieuwe export inleest, laat deze resultaten weg.
+- **Demo:** twee reeksen, één op de standaardkeuze van de demo (alle zeven bekende akkoorden, 4 tellen) zodat de preview meteen een record toont.
+
+### Geparkeerd
+
+- Het volgende akkoord ook als klein diagram, voor akkoorden die je nog niet blind kent.
+- Een klik of trilling op de wisseltel.
+- De knop en de uitslag zijn nu dezelfde JSX in Wisselreeks en Willekeurige wissels; bij een derde challenge van deze soort een component.

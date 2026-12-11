@@ -10,6 +10,7 @@ import {
   recordTekst,
   reeksSleutel,
   resultaatTekst,
+  sleutelTekst,
   SPIDER_SLEUTEL,
   standaardAkkoorden,
   voegResultaatToe,
@@ -160,6 +161,7 @@ describe('teksten', () => {
     expect(resultaatTekst(omc('A-D', 31, 'x'))).toBe('31 wissels')
     expect(resultaatTekst({ type: 'spider-ladder', sleutel: 'spider', waarde: 70 })).toBe('70 bpm')
     expect(resultaatTekst({ type: 'wisselreeks', sleutel: 'G-C-D', waarde: 90, bpm: 80 })).toBe('1 min 30 s op 80 bpm')
+    expect(resultaatTekst({ type: 'willekeurige-wissels', sleutel: 'A-D-E@4', waarde: 45, bpm: 70 })).toBe('45 s op 70 bpm')
   })
 })
 
@@ -196,6 +198,14 @@ describe('akkoorden kiezen', () => {
   })
 })
 
+describe('sleutelTekst', () => {
+  it('de sleutel zoals hij is, bij willekeurige wissels met het aantal tellen', () => {
+    expect(sleutelTekst('one-minute-changes', 'A-D')).toBe('A-D')
+    expect(sleutelTekst('wisselreeks', 'G-C-D')).toBe('G-C-D')
+    expect(sleutelTekst('willekeurige-wissels', 'A-D-E@2')).toBe('A-D-E · 2 tellen')
+  })
+})
+
 describe('recordTekst', () => {
   const demo = demoVoortgang(new Date('2026-11-24T12:00:00'))
 
@@ -203,6 +213,7 @@ describe('recordTekst', () => {
     expect(recordTekst(demo, 'one-minute-changes')).toBe('Record 31 wissels · A-D')
     expect(recordTekst(demo, 'spider-ladder')).toBe('Record 70 bpm')
     expect(recordTekst(demo, 'wisselreeks')).toBe('Record 1 min 30 s op 80 bpm · A-D-E')
+    expect(recordTekst(demo, 'willekeurige-wissels')).toBe('Record 2 min op 70 bpm · A-Am-C-D-E-Em-G · 4 tellen')
   })
 
   it('niets als er nog geen record is', () => {

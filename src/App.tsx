@@ -19,6 +19,7 @@ import SlagpatroonPagina from './pages/Slagpatroon'
 import SpiderLadderPagina from './pages/SpiderLadder'
 import VandaagPagina from './pages/Vandaag'
 import VoortgangPagina from './pages/Voortgang'
+import WillekeurigeWisselsPagina from './pages/WillekeurigeWissels'
 import WisselreeksPagina from './pages/Wisselreeks'
 
 function Pagina({ route }: { route: Route }) {
@@ -51,6 +52,15 @@ function Pagina({ route }: { route: Route }) {
       return <SpiderLadderPagina key={route.bpm} bpm={route.bpm} />
     case 'wisselreeks':
       return <WisselreeksPagina key={`${route.akkoorden?.join(',')}|${route.bpm}`} akkoorden={route.akkoorden} bpm={route.bpm} />
+    case 'willekeurige-wissels':
+      return (
+        <WillekeurigeWisselsPagina
+          key={`${route.akkoorden?.join(',')}|${route.tellen}|${route.bpm}`}
+          akkoorden={route.akkoorden}
+          tellen={route.tellen}
+          bpm={route.bpm}
+        />
+      )
     case 'voortgang':
       return <VoortgangPagina />
     case 'niet-gevonden':

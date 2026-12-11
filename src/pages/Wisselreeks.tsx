@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { AkkoordDiagram } from '../components/AkkoordDiagram'
 import { AkkoordKiezer } from '../components/AkkoordKiezer'
 import { ChallengeOnderbroken, ChallengeUitslag, RecordRegel } from '../components/ChallengeUitslag'
@@ -7,26 +7,14 @@ import { StartTempo } from '../components/StartTempo'
 import { TelWeergave } from '../components/TelWeergave'
 import { akkoorden as alleAkkoorden } from '../data'
 import { useChallengeResultaat } from '../hooks/useChallengeResultaat'
-import { useKlok } from '../hooks/useKlok'
-import { useMetronoom } from '../hooks/useMetronoom'
 import { navigeer } from '../hooks/useRoute'
-import { useSpatiebalk } from '../hooks/useSpatiebalk'
-import { useVerborgen } from '../hooks/useVerborgen'
 import { useVoortgang } from '../hooks/useVoortgang'
+import { useWisselreeksVerloop } from '../hooks/useWisselreeksVerloop'
 import { akkoordnamen, gekozenVariant } from '../lib/akkoorden'
 import { duurTekst, geldigeReeks, reeksSleutel, standaardAkkoorden } from '../lib/challenges'
 import { begrensBpm } from '../lib/metronoom'
 import type { RouteGegevens } from '../lib/route'
-import {
-  TELLEN_PER_AKKOORD,
-  WISSELREEKS_START_BPM,
-  wisselreeksPositie,
-  wisselreeksResultaat,
-  wisselreeksVerloop,
-  wisselreeksVolgehouden,
-  type WisselreeksActie,
-  type WisselreeksStand,
-} from '../lib/wisselreeks'
+import { TELLEN_PER_AKKOORD, WISSELREEKS_START_BPM, wisselreeksPositie, wisselreeksResultaat, wisselreeksVolgehouden } from '../lib/wisselreeks'
 import './Challenge.css'
 
 export default function WisselreeksPagina({ akkoorden: routeAkkoorden, bpm: routeBpm }: RouteGegevens<'wisselreeks'>) {
@@ -34,44 +22,10 @@ export default function WisselreeksPagina({ akkoorden: routeAkkoorden, bpm: rout
   const namen = akkoordnamen(alleAkkoorden)
   const [reeks, zetReeks] = useState(() => geldigeReeks(routeAkkoorden, namen) ?? standaardAkkoorden(voortgang, namen, 3))
   const [bpm, zetBpm] = useState(() => begrensBpm(routeBpm ?? WISSELREEKS_START_BPM))
-  const [stand, zetStand] = useState<WisselreeksStand>({ fase: 'wacht' })
-  const [nu, zetNu] = useState(0)
-  const knop = useRef<HTMLButtonElement>(null)
-  const stuur = (actie: WisselreeksActie) => zetStand((s) => wisselreeksVerloop(s, actie))
-  // Het akkoord en de volgehouden tijd lopen op de tellen zoals je ze hoort, niet op het moment van de klik op Start.
-  const metronoom = useMetronoom({ bpm, maatsoort: '4/4', opTel: (tel) => stuur({ soort: 'tel', tel, nu: performance.now() }) })
   const geldig = geldigeReeks(reeks, namen) !== null
+  const { stand, opnieuw, nu, metronoom, knop, opKnop, bezig, knopZichtbaar } = useWisselreeksVerloop({ bpm, kanStarten: geldig, opStart: () => onthoudRecord() })
   const resultaat = wisselreeksResultaat(stand, reeks)
   const { record, vorigRecord, onthoudRecord } = useChallengeResultaat('wisselreeks', reeksSleutel(reeks), stand, resultaat)
-  const bezig = stand.fase === 'aftellen' || stand.fase === 'lopen'
-
-  useKlok(bezig, 250, zetNu)
-
-  useVerborgen(bezig, (t) => {
-    metronoom.stop()
-    stuur({ soort: 'verborgen', nu: t })
-  })
-
-  function opKnop() {
-    if (stand.fase === 'wacht') {
-      if (!geldig) return
-      onthoudRecord()
-      metronoom.start()
-      stuur({ soort: 'start', bpm })
-    } else {
-      metronoom.stop()
-      stuur({ soort: 'gestopt', nu: performance.now() })
-    }
-  }
-
-  const knopZichtbaar = stand.fase === 'wacht' || bezig
-  useSpatiebalk(knopZichtbaar, knop, opKnop)
-
-  useEffect(() => {
-    if (stand.fase !== 'wacht') return
-    const frame = requestAnimationFrame(() => knop.current?.focus())
-    return () => cancelAnimationFrame(frame)
-  }, [stand.fase])
 
   function zetAantal(aantal: number) {
     const extra = namen.filter((n) => !reeks.includes(n))
@@ -142,11 +96,11 @@ export default function WisselreeksPagina({ akkoorden: routeAkkoorden, bpm: rout
           </button>
         )}
 
-        {stand.fase === 'onderbroken' && <ChallengeOnderbroken onOpnieuw={() => stuur({ soort: 'opnieuw' })} />}
+        {stand.fase === 'onderbroken' && <ChallengeOnderbroken onOpnieuw={opnieuw} />}
 
         {stand.fase === 'klaar' && (
           <ChallengeUitslag resultaat={resultaat} vorigRecord={vorigRecord} leeg="Korter dan een seconde, dus er is niets opgeslagen.">
-            <button type="button" className="knop" onClick={() => stuur({ soort: 'opnieuw' })}>
+            <button type="button" className="knop" onClick={opnieuw}>
               Nog een keer
             </button>
           </ChallengeUitslag>

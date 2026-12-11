@@ -99,8 +99,8 @@ describe('leesBestand: wat fout is, met een duidelijke melding en de voortgang h
 
 describe('samenvatting', () => {
   it('telt sessies, records (per challenge en paar of reeks) en akkoorden die je kent of oefent', () => {
-    expect(samenvatting(demo)).toEqual({ sessies: demo.sessies.length, records: 6, akkoorden: 7 })
-    expect(samenvattingTekst(samenvatting(demo))).toBe(`${demo.sessies.length} sessies, 6 records en 7 akkoorden`)
+    expect(samenvatting(demo)).toEqual({ sessies: demo.sessies.length, records: 8, akkoorden: 7 })
+    expect(samenvattingTekst(samenvatting(demo))).toBe(`${demo.sessies.length} sessies, 8 records en 7 akkoorden`)
   })
 
   it('enkelvoud en een nieuwe gebruiker', () => {
